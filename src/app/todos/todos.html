@@ -1,0 +1,15 @@
+<h1>Todos Lists</h1>
+@if(!todosItems().length){
+    <p>...Loading</p>
+}
+
+
+@for(todo of todosItems(); track todo.id){
+    <ul class="todos">
+        <li class="todos__item">
+
+            <input id="todo-{{todo.id}}" type="checkbox" [checked]="todo.completed" />
+            <label for="todo-{{todo.id}}">{{todo.title}}</label>
+        </li>
+    </ul>
+}
