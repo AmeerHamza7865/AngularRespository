@@ -2,14 +2,14 @@
 @if(!todosItems().length){
     <p>...Loading</p>
 }
+<form>
 
+    <label>Filter Todos</label>
+    <input name="searchTerm" [(ngModel)]="searchTerm" type="text" placeholder="Search Todos"/>
+</form>
 
-@for(todo of todosItems(); track todo.id){
-    <ul class="todos">
-        <li class="todos__item">
-
-            <input id="todo-{{todo.id}}" type="checkbox" [checked]="todo.completed" />
-            <label for="todo-{{todo.id}}">{{todo.title}}</label>
-        </li>
-    </ul>
-}
+<ul class="todos">
+        @for(todo of todosItems() | filterTodos:searchTerm();  track todo.id){
+            <app-todos-items (todoToggle)="updateTodoItem($event)" [todo]="todo"/>
+         }
+</ul>
